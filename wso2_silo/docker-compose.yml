@@ -1,0 +1,47 @@
+services:
+  acp:
+    image: wso2/wso2am-acp:4.7.0
+    hostname: acp
+    ports: ["9443:9443"]
+    environment:
+      - JAVA_OPTS=-Dhttpclient.hostnameVerifier=AllowAll   # dev only
+    volumes:
+      - ./acp/deployment.toml:/home/wso2carbon/wso2-config-volume/repository/conf/deployment.toml
+    networks: [control, silo-a, silo-b]
+
+  tm:
+    image: wso2/wso2am-tm:4.7.0
+    hostname: tm
+    environment:
+      - JAVA_OPTS=-Dhttpclient.hostnameVerifier=AllowAll
+    volumes:
+      - ./tm/deployment.toml:/home/wso2carbon/wso2-config-volume/repository/conf/deployment.toml
+    depends_on: [acp]
+    networks: [control, silo-a, silo-b]
+
+  gw-a:
+    image: wso2/wso2am-universal-gw:4.7.0
+    hostname: gw-a
+    ports: ["8243:8243", "8280:8280"]
+    environment:
+      - JAVA_OPTS=-Dhttpclient.hostnameVerifier=AllowAll
+    volumes:
+      - ./gw-a/deployment.toml:/home/wso2carbon/wso2-config-volume/repository/conf/deployment.toml
+    depends_on: [acp, tm]
+    networks: [silo-a]
+
+  gw-b:
+    image: wso2/wso2am-universal-gw:4.7.0
+    hostname: gw-b
+    ports: ["9243:8243", "9280:8280"]
+    environment:
+      - JAVA_OPTS=-Dhttpclient.hostnameVerifier=AllowAll
+    volumes:
+      - ./gw-b/deployment.toml:/home/wso2carbon/wso2-config-volume/repository/conf/deployment.toml
+    depends_on: [acp, tm]
+    networks: [silo-b]
+
+networks:
+  control: {}
+  silo-a: {}
+  silo-b: {}
