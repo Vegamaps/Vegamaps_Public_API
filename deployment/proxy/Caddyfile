@@ -1,0 +1,13 @@
+apim.vegamaps.tech {
+	reverse_proxy https://apim-cp:9443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+developers.vegamaps.tech {
+	redir https://apim.vegamaps.tech/devportal{uri}
+}
+
+import /etc/caddy/clients/*.caddy

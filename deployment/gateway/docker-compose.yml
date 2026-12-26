@@ -1,0 +1,19 @@
+services:
+  gateway:
+    build:
+      context: ./rendered/${CLIENT}
+      args:
+        APIM_VERSION: ${APIM_VERSION:-4.7.0}
+    image: vegamaps/gw-${CLIENT}:${APIM_VERSION:-4.7.0}
+    container_name: gw-${CLIENT}
+    restart: unless-stopped
+    ports:
+      - "${GW_HTTPS_PORT}:8243"
+      - "${GW_HTTP_PORT}:8280"
+    networks: [apim-net, client-net]
+networks:
+  apim-net:
+    external: true
+    name: apim-net
+  client-net:
+    name: client-net-${CLIENT}

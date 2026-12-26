@@ -1,0 +1,10 @@
+environments:
+  - name: cp
+    configs:
+      endpoints:
+        production:
+          url: http://host.docker.internal:8090
+      deploymentEnvironments:
+        - displayOnDevportal: true
+          deploymentEnvironment: gw-acme
+          deploymentVhost: acme.api.vegamaps.tech

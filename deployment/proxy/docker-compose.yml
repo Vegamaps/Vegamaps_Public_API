@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./clients:/etc/caddy/clients:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [apim-net]
+volumes:
+  caddy-data:
+  caddy-config:
+networks:
+  apim-net:
+    external: true
+    name: apim-net

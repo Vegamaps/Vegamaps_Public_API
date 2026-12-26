@@ -1,0 +1,23 @@
+# Shared control plane: Publisher, Developer Portal (shared by all clients),
+# Admin Portal, Key Manager, Traffic Manager, event hub.
+services:
+  apim-cp:
+    image: wso2/wso2am-acp:${APIM_VERSION:-4.7.0}
+    container_name: apim-cp
+    restart: unless-stopped
+    ports:
+      - "9443:9443"
+    expose:
+      - "5672"
+      - "9611"
+      - "9711"
+    volumes:
+      - cp-db:/home/wso2carbon/wso2am-acp-${APIM_VERSION:-4.7.0}/repository/database
+      - ./deployment.toml:/home/wso2carbon/wso2am-acp-${APIM_VERSION:-4.7.0}/repository/conf/deployment.toml:ro
+    networks: [apim-net]
+volumes:
+  cp-db:
+networks:
+  apim-net:
+    external: true
+    name: apim-net

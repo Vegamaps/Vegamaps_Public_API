@@ -1,0 +1,4 @@
+ARG APIM_VERSION=4.7.0
+FROM wso2/wso2am-universal-gw:${APIM_VERSION}
+ARG APIM_VERSION=4.7.0
+COPY --chown=wso2carbon:wso2 deployment.toml /home/wso2carbon/wso2am-universal-gw-${APIM_VERSION}/repository/conf/deployment.toml

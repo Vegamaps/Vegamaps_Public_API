@@ -1,0 +1,5 @@
+gateway/rendered/
+*.bak
+.env
+gateway/clients/*.env
+proxy/clients/*.caddy
