@@ -1,0 +1,14 @@
+# docker-compose.client.yml  (run with: docker compose -p apim-${CLIENT} ...)
+services:
+  apim:
+    image: wso2/wso2am:${APIM_VERSION}
+    container_name: apim-${CLIENT}
+    ports:
+      - "${PORT_MGMT}:9443"
+      - "${PORT_HTTP}:8280"
+      - "${PORT_HTTPS}:8243"
+    volumes:
+      - ./clients/${CLIENT}/deployment.toml:/home/wso2carbon/wso2am-${APIM_VERSION}/repository/conf/deployment.toml
+      - apim-data-${CLIENT}:/home/wso2carbon/wso2am-${APIM_VERSION}/repository/database
+volumes:
+  apim-data-${CLIENT}:

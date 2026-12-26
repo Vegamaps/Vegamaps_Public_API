@@ -1,3 +1,6 @@
+[encryption]
+key = "3c8ba7b4dd050a95808e6ccef042441d8ea437a2ccd131ced49604767b97c663"
+
 [server]
 hostname = "localhost"
 #offset=0
